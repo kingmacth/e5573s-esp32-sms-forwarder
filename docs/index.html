@@ -75,12 +75,13 @@
           <a class="button" href="assets/board-ibom.html" target="_blank" rel="noopener" data-en="Open iBOM in a new tab">在新标签页打开 iBOM</a>
         </div>
       </div>
-      <div class="viewer">
+      <div class="viewer" id="viewer">
+        <p id="viewer-loading" role="status" data-en="Loading the 3D board…">正在加载电路板 3D 模型…</p>
         <iframe id="board-ibom" title="EasyEDA 原版 PCB 3D 和物料清单"
           src="assets/board-ibom.html" loading="lazy" allowfullscreen
           sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
       </div>
-      <p class="fineprint" data-en="Drag the board to rotate and scroll to zoom. If the viewer opens in another mode, select 3D in the EasyEDA toolbar.">拖动电路板可旋转，滚轮可缩放。如果查看器停留在其他模式，请点击 EasyEDA 工具栏里的「3D」。</p>
+      <p class="fineprint" data-en="Drag the board to rotate and scroll to zoom. Open the full iBOM separately to browse the component list.">拖动电路板可旋转，滚轮可缩放。元件清单可在独立的 iBOM 页面查看。</p>
     </section>
 
     <section class="section wrap" id="assembly" aria-labelledby="assembly-title">
