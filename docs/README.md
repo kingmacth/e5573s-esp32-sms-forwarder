@@ -8,4 +8,4 @@ Preview locally / 本地预览
 
     python -m http.server 8765 --directory docs
 
-The built-in WebGL viewer uses a GLB derived from the hardware STEP model. The original EasyEDA iBOM export is bundled separately. Three.js is redistributed under its license in [assets/THREE-LICENSE.txt](assets/THREE-LICENSE.txt).
+The page embeds the unchanged [EasyEDA iBOM export](assets/board-ibom.html) and selects its 3D view when the toolbar loads. Keep both files on the same origin for automatic mode selection. Serve the page over HTTP or HTTPS so the viewer can use its browser storage. The original export can also be opened in its own tab.

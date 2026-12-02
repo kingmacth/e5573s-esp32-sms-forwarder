@@ -1,8 +1,6 @@
 docs/assets/board-ibom.html -diff -text
-docs/assets/board-viewer.js -diff -text
 hardware/design/board.step -diff -text
 *.pdf binary
-*.glb binary
 *.webp binary
 *.epro2 binary
 *.xlsx binary

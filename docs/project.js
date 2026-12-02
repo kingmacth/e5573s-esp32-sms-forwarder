@@ -1,19 +1,9 @@
 const languageButton = document.querySelector("#language");
 const texts = Array.from(document.querySelectorAll("[data-en]"), node => [node, node.innerHTML]);
 const pictures = Array.from(document.querySelectorAll("[data-alt-en]"), node => [node, node.alt]);
-const viewer = document.querySelector("#viewer");
-const viewerStatus = document.querySelector("#viewer-status");
-const loadViewer = document.querySelector("#load-viewer");
-let viewerState = "";
+const boardFrame = document.querySelector("#board-ibom");
+const fullscreen = document.querySelector("#viewer-fullscreen");
 let language = "zh";
-
-function displayViewerStatus() {
-  const messages = {
-    loading: ["正在加载 3D 模型…", "Loading the 3D model…"],
-    error: ["3D 模型加载失败。可重试，或打开原版 iBOM。", "The 3D model could not load. Try again or open the original iBOM."],
-  };
-  viewerStatus.textContent = messages[viewerState]?.[language === "en" ? 1 : 0] ?? "";
-}
 
 function setLanguage(next) {
   language = next;
@@ -28,7 +18,7 @@ function setLanguage(next) {
   languageButton.textContent = english ? "中文" : "EN";
   languageButton.lang = english ? "zh-CN" : "en";
   languageButton.setAttribute("aria-label", english ? "切换到中文" : "Switch to English");
-  displayViewerStatus();
+  boardFrame.title = english ? "Original EasyEDA PCB 3D and bill of materials" : "EasyEDA 原版 PCB 3D 和物料清单";
 }
 
 languageButton.addEventListener("click", () => {
@@ -40,20 +30,35 @@ languageButton.addEventListener("click", () => {
   setLanguage(next);
 });
 
-loadViewer.addEventListener("click", async () => {
-  loadViewer.disabled = true;
-  viewerState = "loading";
-  displayViewerStatus();
-  try {
-    const { mountBoard } = await import("./assets/board-viewer.js");
-    await mountBoard(viewer, document.querySelector("#board-controls"), "assets/board.glb");
-    viewerState = "";
-  } catch (error) {
-    console.warn("PCB viewer:", error);
-    viewerState = "error";
-    loadViewer.disabled = false;
+function openNative3D() {
+  const doc = boardFrame.contentDocument;
+  if (!doc?.body) return;
+  // The original export mounts its toolbar after the PCB data is ready.
+  const toolbarItems = '[class*="mode-select_"] [class*="nav-bar-item_"]';
+  function select3D() {
+    const item = Array.from(doc.querySelectorAll(toolbarItems)).find(
+      candidate => candidate.textContent.trim() === "3D" && candidate.getClientRects().length,
+    );
+    if (!item) return false;
+    if (!item.className.includes("is-select_")) item.click();
+    return true;
   }
-  displayViewerStatus();
-});
+  if (select3D()) return;
+  const observer = new MutationObserver(() => {
+    if (select3D()) observer.disconnect();
+  });
+  observer.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
+  setTimeout(() => observer.disconnect(), 30000);
+}
+
+boardFrame.addEventListener("load", openNative3D);
+if (boardFrame.contentDocument?.readyState === "complete") openNative3D();
+
+if (document.fullscreenEnabled && boardFrame.requestFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.addEventListener("click", () => {
+    boardFrame.requestFullscreen().catch(() => window.open(boardFrame.src, "_blank", "noopener"));
+  });
+}
 
 setLanguage(new URL(window.location.href).searchParams.get("lang") === "en" ? "en" : "zh");

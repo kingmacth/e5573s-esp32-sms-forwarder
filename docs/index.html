@@ -70,22 +70,17 @@
       <p class="eyebrow">PCB / V1.1</p>
       <div class="section-heading">
         <h2 id="board-title" data-en="Inspect the board in 3D">旋转查看电路板</h2>
-        <a class="button" href="assets/board-ibom.html" target="_blank" rel="noopener" data-en="Open original iBOM">打开原版 iBOM</a>
-      </div>
-      <div class="viewer" id="viewer">
-        <img class="viewer-poster" src="assets/photos/board-installed.webp" alt="" loading="lazy" width="840" height="1120">
-        <div class="viewer-start">
-          <p data-en="Explore the PCB geometry exported from EasyEDA.">查看从 EasyEDA 导出的 PCB 模型。</p>
-          <button class="button primary" id="load-viewer" type="button" data-en="Load 3D viewer">加载 3D 查看器</button>
+        <div class="actions">
+          <button class="button" type="button" id="viewer-fullscreen" hidden data-en="Full screen">全屏查看</button>
+          <a class="button" href="assets/board-ibom.html" target="_blank" rel="noopener" data-en="Open iBOM in a new tab">在新标签页打开 iBOM</a>
         </div>
       </div>
-      <div id="board-controls" class="board-controls" hidden>
-        <button class="button" type="button" data-view="angle" data-en="Reset view">重置视角</button>
-        <button class="button" type="button" data-view="top" data-en="Top">正面</button>
-        <button class="button" type="button" data-view="bottom" data-en="Bottom">背面</button>
+      <div class="viewer">
+        <iframe id="board-ibom" title="EasyEDA 原版 PCB 3D 和物料清单"
+          src="assets/board-ibom.html" loading="lazy" allowfullscreen
+          sandbox="allow-scripts allow-same-origin allow-downloads"></iframe>
       </div>
-      <p id="viewer-status" class="fineprint" role="status"></p>
-      <p class="fineprint" data-en="Drag in any direction to rotate. Scroll or pinch to zoom. The original iBOM includes its own 3D view and component list.">向任意方向拖动可旋转，滚轮或双指捏合可缩放。原版 iBOM 还能查看元件清单和它自带的 3D 视图。</p>
+      <p class="fineprint" data-en="Drag the board to rotate and scroll to zoom. If the viewer opens in another mode, select 3D in the EasyEDA toolbar.">拖动电路板可旋转，滚轮可缩放。如果查看器停留在其他模式，请点击 EasyEDA 工具栏里的「3D」。</p>
     </section>
 
     <section class="section wrap" id="assembly" aria-labelledby="assembly-title">
