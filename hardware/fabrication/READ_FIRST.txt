@@ -1,0 +1,22 @@
+﻿PCB 制造要求（请先阅读） / PCB FABRICATION REQUIREMENTS (READ FIRST)
+================================================================
+
+板名 / Board: E5573S假电池自动短信_V1.1
+导出时间 / Export date: 2026-12-02 16:31:32
+
+板厚 / Board thickness: 1 mm
+板层数 / Copper layers: 2
+外层铜厚 / Outer copper: 1 oz
+阻焊颜色 / Solder mask: Green / 绿色
+字符颜色 / Silkscreen: White / 白色
+表面处理 / Surface finish: OSP / OSP 抗氧化
+阻抗控制 / Impedance control: 不需要 / NOT REQUIRED
+
+自定义备注 / Custom notes:
+无 / None
+
+重要提醒 / IMPORTANT:
+以上参数是交付与下单提醒，不会改变 Gerber 图形或自动填写制造商订单。
+These requirements are delivery/order reminders. They do not alter Gerber geometry or fill the manufacturer order automatically.
+提交生产前，必须在制造商下单页面逐项确认板层数、铜厚、板厚、颜色、表面处理、阻抗及备注。
+Before fabrication, verify layer count, copper weight, board thickness, colors, finish, impedance and notes on the manufacturer order page.

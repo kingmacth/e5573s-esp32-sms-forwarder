@@ -2,6 +2,10 @@
 
 ESP32 通过 2.4 GHz Wi-Fi 连接华为 E5573S，使用 HiLink 接口读取收件箱，再把未读短信转发给企业微信群机器人。ESP32 与热点之间只需 Wi-Fi。HiLink 协议参考 [e5573s-hilink-sms](https://github.com/kingmacth/e5573s-hilink-sms)。
 
+这个项目起于房车旅行中的上网需求。我把闲置的 E5573S 改为 USB 供电，并设计了装入电池仓的 ESP32 板。它给原电池接口提供模拟电池电压，同时把收到的短信转发至企业微信。
+
+[中文项目页](https://kingmacth.github.io/e5573s-esp32-sms-forwarder/) · [English project page](https://kingmacth.github.io/e5573s-esp32-sms-forwarder/?lang=en) · [硬件资料与组装照片 / Hardware files and assembly photos](hardware/)
+
 ## 接线与首次烧录
 
 固件面向 ESP32-WROOM-32E-N4（4 MB Flash），使用 PlatformIO 的 `esp32dev` 配置。ESP32 使用稳定的 3.3 V 电源，转串口使用 3.3 V TTL 电平。

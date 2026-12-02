@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在房车里复用 E5573S 作为 Wi-Fi 热点。ESP32 电池替代板与企业微信短信转发，附真实组装照片和可旋转的 PCB。">
+  <meta name="theme-color" content="#0b1614">
+  <title>E5573S · 房车 Wi-Fi 与短信转发</title>
+  <link rel="stylesheet" href="project.css">
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span>E5573S<span class="brand-slash"> / </span><span data-en="RV retrofit">房车改造</span></a>
+    <nav aria-label="Project navigation">
+      <a href="#board" data-en="3D board">3D 电路板</a>
+      <a href="#assembly" data-en="Assembly">组装</a>
+      <a href="#files" data-en="Files">资料</a>
+    </nav>
+    <button id="language" class="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">E5573S <span></span> ESP32 <span></span> V1.1</p>
+        <h1 data-en="A travel router, repurposed.">把闲置热点<br>带上房车</h1>
+        <p class="lead" data-en="An old Huawei E5573S, a custom board in the battery bay, and a way to read its SMS in WeCom.">一台闲置的华为 E5573S，一块装进电池仓的 ESP32 板，让房车有 Wi-Fi，也能在企业微信看短信。</p>
+        <div class="actions">
+          <a class="button primary" href="#board" data-en="Explore the board in 3D">查看 3D 电路板</a>
+          <a class="button" href="https://github.com/kingmacth/e5573s-esp32-sms-forwarder" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/photos/powered-on.webp" alt="安装在 E5573S 电池仓中、亮着绿灯的 ESP32 电路板" data-alt-en="ESP32 board with a green LED installed in the E5573S battery bay" fetchpriority="high" width="840" height="1120">
+        <figcaption><span class="live-mark"></span><span data-en="The assembled prototype, powered on">已组装的样机通电运行</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="story section wrap" aria-labelledby="story-title">
+      <div>
+        <p class="eyebrow" data-en="Why build it">为什么做这个项目</p>
+        <h2 id="story-title" data-en="Reusing the hotspot I already had">用手边的设备解决需求</h2>
+      </div>
+      <p data-en="I needed a Wi-Fi hotspot for RV trips. A new cellular CPE was more expensive than I wanted, and I already had an E5573S. I designed a board that fits in its battery bay so the hotspot could run from USB with the lithium battery removed. That avoids leaving a lithium battery inside the vehicle in hot weather.">房车旅行需要一个 Wi-Fi 热点，新买一台蜂窝 CPE 成本偏高，手边正好有一台 E5573S。我设计了一块放进电池仓的板，让热点接上 USB 就能运行，车内高温时也无需把原来的锂电池留在机器里。</p>
+    </section>
+    <section class="systems section wrap" aria-label="Power and data">
+      <article>
+        <p class="eyebrow" data-en="Power">供电路径</p>
+        <h2 data-en="USB in. Battery terminals out.">从 USB 取电，给电池接口供电</h2>
+        <ol class="flow" aria-label="Power path">
+          <li data-en="E5573S USB 5 V">E5573S USB 5 V</li>
+          <li data-en="Custom ESP32 board">ESP32 电池替代板</li>
+          <li data-en="Approx. 4.35 V to battery terminals">约 4.35 V 到电池接口</li>
+        </ol>
+        <p data-en="The positive lead connects to the marked USB 5 V pad. Ground is soldered to a pad on the other side. The schematic records 4.32 V measured at the battery output.">正极接到 E5573S 上标注的 USB 5 V 点位，负极焊到主板另一侧的 GND 焊点。原理图记录的电池接口实测输出为 4.32 V。</p>
+      </article>
+      <article>
+        <p class="eyebrow" data-en="Data">短信路径</p>
+        <h2 data-en="From the hotspot inbox to WeCom">从热点收件箱到企业微信</h2>
+        <ol class="flow" aria-label="SMS path">
+          <li data-en="E5573S HiLink">E5573S HiLink</li>
+          <li data-en="ESP32 over Wi-Fi">ESP32 经 Wi-Fi 读取</li>
+          <li data-en="WeCom webhook">企业微信机器人</li>
+        </ol>
+        <p data-en="The ESP32 logs in using the hotspot’s HiLink web protocol. It polls for unread SMS and marks each one read after WeCom confirms delivery.">ESP32 使用逆向分析得到的 HiLink 网页协议登录热点，定期读取未读短信。企业微信确认接收后，再标记该短信为已读。</p>
+      </article>
+    </section>
+
+    <section class="section wrap" id="board" aria-labelledby="board-title">
+      <p class="eyebrow">PCB / V1.1</p>
+      <div class="section-heading">
+        <h2 id="board-title" data-en="Inspect the board in 3D">旋转查看电路板</h2>
+        <a class="button" href="assets/board-ibom.html" target="_blank" rel="noopener" data-en="Open original iBOM">打开原版 iBOM</a>
+      </div>
+      <div class="viewer" id="viewer">
+        <img class="viewer-poster" src="assets/photos/board-installed.webp" alt="" loading="lazy" width="840" height="1120">
+        <div class="viewer-start">
+          <p data-en="Explore the PCB geometry exported from EasyEDA.">查看从 EasyEDA 导出的 PCB 模型。</p>
+          <button class="button primary" id="load-viewer" type="button" data-en="Load 3D viewer">加载 3D 查看器</button>
+        </div>
+      </div>
+      <div id="board-controls" class="board-controls" hidden>
+        <button class="button" type="button" data-view="angle" data-en="Reset view">重置视角</button>
+        <button class="button" type="button" data-view="top" data-en="Top">正面</button>
+        <button class="button" type="button" data-view="bottom" data-en="Bottom">背面</button>
+      </div>
+      <p id="viewer-status" class="fineprint" role="status"></p>
+      <p class="fineprint" data-en="Drag in any direction to rotate. Scroll or pinch to zoom. The original iBOM includes its own 3D view and component list.">向任意方向拖动可旋转，滚轮或双指捏合可缩放。原版 iBOM 还能查看元件清单和它自带的 3D 视图。</p>
+    </section>
+
+    <section class="section wrap" id="assembly" aria-labelledby="assembly-title">
+      <p class="eyebrow" data-en="Workshop photos">拆机实拍</p>
+      <h2 id="assembly-title" data-en="Inside the E5573S">从取电点到电池仓</h2>
+      <div class="gallery">
+        <figure><a href="assets/photos/usb-5v.webp" target="_blank" rel="noopener"><img src="assets/photos/usb-5v.webp" alt="E5573S 主板上标注的 USB 5 V 焊盘" data-alt-en="Marked USB 5 V pad on the E5573S board" loading="lazy" width="840" height="1120"></a><figcaption data-en="USB 5 V pickup point">USB 5 V 取电点</figcaption></figure>
+        <figure><a href="assets/photos/positive-solder.webp" target="_blank" rel="noopener"><img src="assets/photos/positive-solder.webp" alt="接到 USB 5 V 点的红色导线" data-alt-en="Red wire soldered to the USB 5 V point" loading="lazy" width="840" height="1120"></a><figcaption data-en="Positive lead soldered in place">焊接正极</figcaption></figure>
+        <figure><a href="assets/photos/ground-solder.webp" target="_blank" rel="noopener"><img src="assets/photos/ground-solder.webp" alt="E5573S 另一面的 GND 接线" data-alt-en="GND wire on the opposite side of the E5573S board" loading="lazy" width="840" height="1120"></a><figcaption data-en="GND connection on the opposite side">另一侧的 GND 焊点</figcaption></figure>
+        <figure><a href="assets/photos/board-installed.webp" target="_blank" rel="noopener"><img src="assets/photos/board-installed.webp" alt="装入电池仓的 ESP32 替代板" data-alt-en="The ESP32 replacement board fitted in the battery bay" loading="lazy" width="840" height="1120"></a><figcaption data-en="Replacement board in the battery bay">电路板装入电池仓</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section wrap files" id="files" aria-labelledby="files-title">
+      <div><p class="eyebrow" data-en="Project files">项目资料</p><h2 id="files-title" data-en="Open the design files">查看设计与制造文件</h2></div>
+      <div>
+        <p data-en="The repository includes the EasyEDA project, schematic PDF, STEP model, Gerbers, BOM, placement spreadsheet and firmware. The export report recorded an unpassed design rule check. Review the board and run DRC again before ordering.">仓库包含 EasyEDA 工程、PDF 原理图、STEP、Gerber、BOM、贴片坐标表及固件。导出报告记录 DRC 未通过，下单前请检查设计并重新运行 DRC。</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/kingmacth/e5573s-esp32-sms-forwarder/tree/main/hardware" target="_blank" rel="noopener" data-en="Browse hardware files">浏览硬件资料</a>
+          <a class="button" href="https://github.com/kingmacth/e5573s-esp32-sms-forwarder#readme" target="_blank" rel="noopener" data-en="Firmware and setup">固件与使用说明</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>E5573S / ESP32</span><a href="#" data-en="Back to top">回到顶部</a></footer>
+</body>
+</html>

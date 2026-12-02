@@ -4,3 +4,4 @@ include/secrets.h
 reference/
 __pycache__/
 dist/
+/硬件/
